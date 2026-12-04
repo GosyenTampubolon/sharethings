@@ -6,9 +6,9 @@ ShareThings adalah aplikasi web berbasis Laravel yang memungkinkan pengguna meny
 
 ## 1. Latar Belakang
 
-Tidak semua orang perlu membeli barang yang hanya digunakan sesekali. Di sisi lain, banyak orang memiliki barang yang jarang digunakan tetapi masih memiliki nilai manfaat.
+Tidak semua orang perlu membeli barang yang hanya digunakan sesekali. Di sisi lain, banyak orang memiliki barang yang jarang digunakan tetapi masih mempunyai nilai manfaat.
 
-ShareThings hadir sebagai platform yang mempertemukan pemilik barang dan calon penyewa dalam satu sistem. Dengan demikian, pemilik dapat memperoleh penghasilan tambahan, sedangkan penyewa dapat menggunakan barang sesuai kebutuhan tanpa harus membelinya.
+ShareThings hadir sebagai platform yang mempertemukan pemilik barang dan calon penyewa dalam satu sistem. Pemilik dapat memperoleh penghasilan tambahan, sedangkan penyewa dapat menggunakan barang sesuai kebutuhan tanpa harus membelinya.
 
 ## 2. Tujuan Proyek
 
@@ -16,34 +16,35 @@ ShareThings hadir sebagai platform yang mempertemukan pemilik barang dan calon p
 - Memudahkan pengguna menawarkan barang untuk disewakan.
 - Memudahkan pengguna mencari dan menyewa barang.
 - Membantu mengelola proses penyewaan dan pembayaran.
-- Membangun sistem penyewaan dengan alur yang terstruktur.
+- Menyediakan sistem ulasan dan laporan pengguna.
 
 ## 3. Fitur Utama
 
 ### Pengguna
 - Registrasi dan login.
-- Melihat dan mencari barang yang tersedia.
+- Melihat serta mencari barang yang tersedia.
 - Melihat detail barang.
 - Menambahkan, mengubah, dan menghapus barang milik sendiri.
-- Mengajukan penyewaan barang.
+- Mengajukan permintaan penyewaan.
 - Melihat riwayat penyewaan.
 - Mengunggah bukti pembayaran.
-- Melakukan konfirmasi pengembalian.
+- Mengajukan pengembalian barang.
 - Memberikan ulasan dan rating.
 - Melaporkan barang atau pengguna.
 - Mengelola profil.
 - Melihat notifikasi.
 
 ### Pemilik Barang
-- Mengelola daftar barang yang disewakan.
+- Mengelola barang yang disewakan.
 - Melihat permintaan penyewaan.
 - Menyetujui atau menolak permintaan penyewaan.
-- Melakukan konfirmasi serah terima dan pengembalian barang.
+- Mengonfirmasi serah terima barang.
+- Mengonfirmasi pengembalian barang.
 
 ### Administrator
-- Melihat dashboard administrasi.
-- Memverifikasi pembayaran.
-- Mengelola laporan pengguna.
+- Mengakses dashboard administrator.
+- Memverifikasi atau menolak pembayaran.
+- Melihat dan mengelola laporan pengguna.
 
 ## 4. Teknologi yang Digunakan
 
@@ -51,28 +52,56 @@ ShareThings hadir sebagai platform yang mempertemukan pemilik barang dan calon p
 |---|---|
 | PHP 8.4 | Bahasa pemrograman backend |
 | Laravel 13 | Framework aplikasi web |
-| MySQL | Database |
+| MySQL | Sistem manajemen database |
 | Blade | Template halaman |
-| HTML, CSS | Struktur dan tampilan |
+| HTML | Struktur halaman |
+| CSS | Tampilan aplikasi |
 | JavaScript | Interaksi halaman |
-| Bootstrap | Komponen dan styling antarmuka |
-| Git & GitHub | Version control |
+| Vite dan NPM | Pengelolaan aset frontend |
+| Git dan GitHub | Version control |
 
-## 5. Persyaratan Sistem
+## 5. Alur Penyewaan
 
-Pastikan perangkat sudah memiliki:
-- PHP 8.4 atau versi yang kompatibel.
+1. Pengguna memilih barang yang ingin disewa.
+2. Pengguna mengajukan permintaan penyewaan dengan menentukan tanggal.
+3. Pemilik barang menyetujui atau menolak permintaan.
+4. Jika disetujui, penyewa melakukan transfer dan mengunggah bukti pembayaran.
+5. Administrator memverifikasi pembayaran.
+6. Setelah pembayaran diverifikasi, dilakukan serah terima barang.
+7. Setelah masa sewa selesai, penyewa mengajukan pengembalian.
+8. Pemilik mengonfirmasi pengembalian barang.
+9. Transaksi selesai dan pengguna dapat memberikan ulasan.
+
+## 6. Struktur Database
+
+| Tabel | Fungsi |
+|---|---|
+| users | Menyimpan data pengguna dan administrator |
+| categories | Menyimpan kategori barang |
+| items | Menyimpan informasi barang |
+| item_images | Menyimpan foto barang |
+| rentals | Menyimpan transaksi penyewaan |
+| payments | Menyimpan informasi pembayaran |
+| reviews | Menyimpan ulasan dan rating |
+| reports | Menyimpan laporan pengguna |
+| notifications | Menyimpan notifikasi |
+
+Aplikasi juga menggunakan tabel pendukung bawaan Laravel.
+
+## 7. Persyaratan Sistem
+
+- PHP 8.4 atau versi yang kompatibel dengan Laravel 13.
 - Composer.
 - MySQL.
 - Node.js dan NPM.
 - Git.
 
-## 6. Instalasi dan Menjalankan Proyek
+## 8. Instalasi dan Menjalankan Aplikasi
 
 ### A. Clone Repository
 
 ```bash
-git clone https://github.com/GosyenTampubolon/sharethings.git
+git clone -b develop https://github.com/GosyenTampubolon/sharethings.git
 cd sharethings
 ```
 
@@ -87,11 +116,13 @@ npm install
 
 Salin file `.env.example` menjadi `.env`.
 
-```bash
-cp .env.example .env
+Untuk Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Sesuaikan konfigurasi database pada file `.env`:
+Buat database dengan nama `sharethings` pada MySQL, kemudian sesuaikan konfigurasi database di file `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -102,7 +133,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Buat database dengan nama `sharethings` pada MySQL.
+Sesuaikan username dan password dengan konfigurasi MySQL masing-masing.
 
 ### D. Generate Application Key
 
@@ -134,15 +165,33 @@ npm run build
 php artisan serve
 ```
 
-Buka browser dan akses:
+Buka aplikasi melalui browser:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-## 7. Alur Penyewaan
+## 9. Hak Akses Pengguna
 
-1. Pengguna memilih barang yang ingin disewa.
-2. Pengguna mengajukan permintaan penyewaan dengan menentukan tanggal.
-3. Pemilik barang menyetujui atau menolak permintaan.
-4. Jika disetujui, penyewa melakukan transfer dan mengunggah bukti pembayaran.
-5. Administrator memverifikasi pembayaran.
-6. Barang
+| Peran | Hak Akses |
+|---|---|
+| User | Mengelola barang, menyewa barang, melakukan pembayaran, memberikan ulasan, dan mengelola profil |
+| Admin | Mengakses dashboard admin, memverifikasi pembayaran, dan mengelola laporan |
+
+Satu akun pengguna dapat berperan sebagai pemilik barang sekaligus penyewa.
+
+## 10. Metode Pembayaran
+
+ShareThings menggunakan metode transfer bank secara manual. Penyewa mengunggah bukti pembayaran melalui aplikasi, kemudian administrator melakukan pemeriksaan dan verifikasi.
+
+Aplikasi ini belum menggunakan payment gateway otomatis.
+
+## 11. Repository
+
+GitHub Repository: https://github.com/GosyenTampubolon/sharethings
+
+Branch pengembangan: `develop`
+
+---
+
+**ShareThings – Share More, Earn More.**
